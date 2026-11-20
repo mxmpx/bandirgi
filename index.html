@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="kaa" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aqıllı Bándirgi — Zamanagóy Toqtaw Sistemi Prototipi</title>
+  <meta name="description" content="Proektorlı shıyshe, dawıslı járdemshi (JI) hám quyash energiyasına tiykarlanǵan zamanagóy aqıllı bándirgi joybarı. Joybar basshısı: Jumabaev Artur.">
+  
+  <!-- Preconnect and Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+
+  <!-- Accessible Skip to Content Link (WCAG 2.1 AA) -->
+  <a href="#main-content" class="skip-link">Tiykarǵı mazmunǵa ótiw</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path d="M7 17v-4" />
+            <path d="M12 17V7" />
+            <path d="M17 17v-8" />
+            <circle cx="12" cy="7" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Aqıllı Bándirgi</span>
+          <span class="brand-badge" data-i18n="badge_year">2026 Joybar usınısı</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks" aria-label="Tiykarǵı navigaciya">
+        <a href="#hero" class="nav-link active" data-i18n="nav_home">Bas bet</a>
+        <a href="#prototype" class="nav-link" data-i18n="nav_proto">Prototip</a>
+        <a href="#projector-hud" class="nav-link" data-i18n="nav_hud">Shıyshe ekranı</a>
+        <a href="#voice-ai" class="nav-link" data-i18n="nav_voice">Dawıslı járdemshi</a>
+        <a href="#advantages" class="nav-link" data-i18n="nav_adv">Qolaylıqları</a>
+        <a href="#architecture" class="nav-link" data-i18n="nav_arch">Sistema</a>
+        <a href="#finances" class="nav-link" data-i18n="nav_fin">Shıǵın & Finans</a>
+        <a href="#roadmap" class="nav-link" data-i18n="nav_road">Reje</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Switcher (KAA / UZB / ENG) -->
+        <div class="lang-selector">
+          <label for="langSelect" class="sr-only">Tildi tańlaw</label>
+          <select id="langSelect" onchange="changeLanguage(this.value)" class="lang-dropdown">
+            <option value="kaa">QAA</option>
+            <option value="uzb">O'ZB</option>
+            <option value="eng">ENG</option>
+          </select>
+        </div>
+
+        <!-- Light / Dark Theme Switcher (A11y & Design tokens) -->
+        <button class="nav-icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Jaqtı yamasa qarańǵı temani almastırıw">
+          <svg id="themeIconSun" class="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="themeIconMoon" class="theme-icon" style="display: none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button class="nav-icon-btn" id="soundToggle" aria-label="Dawıs effektlerin qosıw yamasa óshiriw">
+          <svg id="soundIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <svg id="soundIconOff" style="display: none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
+        <!-- Call to Action Button -->
+        <a href="#prototype" class="btn btn-primary nav-btn" data-i18n="btn_try">
+          <span>Sınap kóriw</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle Button (A11y & Responsive) -->
+        <button class="nav-icon-btn mobile-menu-toggle" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menyuni ashıw" aria-expanded="false">
+          <svg class="icon-menu-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-menu-close" style="display: none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <nav class="mobile-nav-links" aria-label="Mobil navigaciya">
+      <a href="#hero" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_home">Bas bet</a>
+      <a href="#prototype" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_proto">Prototip</a>
+      <a href="#projector-hud" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_hud">Shıyshe ekranı</a>
+      <a href="#voice-ai" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_voice">Dawıslı járdemshi</a>
+      <a href="#advantages" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_adv">Qolaylıqları</a>
+      <a href="#architecture" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_arch">Sistema</a>
+      <a href="#finances" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_fin">Shıǵın & Finans</a>
+      <a href="#roadmap" class="mobile-nav-link" onclick="closeMobileMenu()" data-i18n="nav_road">Reje</a>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="main-content">
+    
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero" aria-labelledby="heroHeading">
+      <div class="section-container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_pill">Jumabaev Artur Joybarı • Nókis, 2026</span>
+          </div>
+
+          <h1 class="hero-title" id="heroHeading">
+            Jámiyetlik transport ushın <br>
+            <span class="accent-text">Aqıllı Bándirgi</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_sub">
+            Zamanagóy texnologiyalar járdeminde jolawshılarǵa joqarı qolaylıq: 
+            proektorlı shıyshe, jasalma intellektke tiykarlanǵan 
+            dawıslı járdemshi hám avtonom quyash energiyası.
+          </p>
+
+          <div class="hero-features-list">
+            <div class="feature-item">
+              <div class="feat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <div>
+                <strong data-i18n="feat_1_title">Proektorlı shıyshe</strong>
+                <p data-i18n="feat_1_desc">Sınıwǵa shıdamlı, monitordan arzan</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="23"/>
+                  <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+              </div>
+              <div>
+                <strong data-i18n="feat_2_title">Dawıslı járdemshi (JI)</strong>
+                <p data-i18n="feat_2_desc">Jası úlkenler hám balalar ushın ańsat</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5"/>
+                  <line x1="12" y1="1" x2="12" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="23"/>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                  <line x1="1" y1="12" x2="3" y2="12"/>
+                  <line x1="21" y1="12" x2="23" y2="12"/>
+                </svg>
+              </div>
+              <div>
+                <strong data-i18n="feat_3_title">Quyash paneli + batareya</strong>
+                <p data-i18n="feat_3_desc">Qala elektr tarmaǵına baylanıssız</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#prototype" class="btn btn-primary btn-lg" data-i18n="hero_btn_sim">
+              <span>Prototip Simulyatorın ashıw</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#projector-hud" class="btn btn-secondary btn-lg" data-i18n="hero_btn_hud">
+              <span>Shıyshe HUD ekranın kóriw</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-block">
+              <span class="metric-num">20 000 000</span>
+              <span class="metric-unit">som</span>
+              <span class="metric-label" data-i18n="stat_pilot_cost">1 dana pilot bándirgi shıǵını</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-num">100%</span>
+              <span class="metric-label" data-i18n="stat_solar">Avtonom quyash quwatı</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-num">3–4x</span>
+              <span class="metric-label" data-i18n="stat_dur">Monitordan shıdamlıraq</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Preview Window (Realistic Shell) -->
+        <div class="hero-preview-window" aria-hidden="true">
+          <div class="window-topbar">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="window-title">aqilli-bandirgi.hud.preview</span>
+            <span class="badge-online">ONLINE</span>
+          </div>
+          <div class="window-body">
+            <!-- Mini visual shelter simulation -->
+            <div class="mini-hud-box">
+              <div class="hud-mini-header">
+                <span class="hud-mini-stop">📍 Nókis oraylıq universitet</span>
+                <span class="hud-mini-clock" id="miniClockHero">14:40</span>
+              </div>
+              <div class="hud-mini-route">
+                <div class="route-badge">5</div>
+                <div class="route-info">
+                  <strong>Temir jol vokzalı</strong>
+                  <span>Keliwine: <em id="miniEtaHero">1 min 45 sek</em></span>
+                </div>
+              </div>
+              <div class="hud-mini-track">
+                <div class="track-progress"></div>
+              </div>
+              <div class="hud-mini-voice">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                </svg>
+                <span>«5-avtobus qashan keledi?»</span>
+              </div>
+            </div>
+            <div class="window-meta">
+              <span>⚡ Quyash batareyası: 94%</span>
+              <span>🛰️ GPS: 12 avtobus aktiv</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE PROTOTYPE & VIRTUAL MODEL -->
+    <section class="section prototype-section" id="prototype" aria-labelledby="protoHeading">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="badge_sec_1">1-Bólim: Janlı Prototip</span>
+          <h2 class="section-title" id="protoHeading" data-i18n="sec_1_title">Aqıllı Bándirginiń Interaktiv Modeli</h2>
+          <p class="section-desc" data-i18n="sec_1_desc">
+            Bándirginiń tolıq konstrukciyasın, proektorlı shıyshesin hám quwat sistemasın sınaqtan ótkeriń. 
+            Hár bir bólekti basıp, onıń qalay isleytuǵının úyreniń.
+          </p>
+        </div>
+
+        <!-- Simulation Toolbar -->
+        <div class="sim-toolbar" role="toolbar" aria-label="Simulyator basqarıw paneli">
+          <div class="toolbar-group">
+            <span class="toolbar-label" data-i18n="lbl_env">Ortalıq rejimi:</span>
+            <div class="segmented-control" role="group">
+              <button class="seg-btn active" id="btnModeDay" onclick="setEnvironmentMode('day')" aria-pressed="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                <span data-i18n="mode_day">Kúndizgi</span>
+              </button>
+              <button class="seg-btn" id="btnModeSunset" onclick="setEnvironmentMode('sunset')" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/></svg>
+                <span data-i18n="mode_sunset">Inir (Keshki)</span>
+              </button>
+              <button class="seg-btn" id="btnModeNight" onclick="setEnvironmentMode('night')" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span data-i18n="mode_night">Túngi jaqtılıq</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <span class="toolbar-label" data-i18n="lbl_func">Funksiyalar:</span>
+            <div class="action-btn-group">
+              <button class="btn btn-sm btn-action" id="btnToggleProjector" onclick="toggleProjector()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>
+                <span id="projStateLabel" data-i18n="btn_proj_on">Proektor: Qosıq</span>
+              </button>
+              <button class="btn btn-sm btn-action" id="btnToggleLed" onclick="toggleLedLights()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="1" y1="12" x2="3" y2="12"/></svg>
+                <span id="ledStateLabel" data-i18n="btn_led_on">LED jaqtılıq: Qosıq</span>
+              </button>
+              <button class="btn btn-sm btn-action" onclick="simulateBusArrivalEvent()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span data-i18n="btn_bus_sim">Avtobus keliwin sınaw</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Virtual Shelter Stage -->
+        <div class="shelter-simulator-box" id="shelterStage" tabindex="0" aria-label="Aqıllı bándirgi vizual modeli">
+          <!-- Sky & environment background layer -->
+          <div class="sky-layer day-mode" id="skyLayer" aria-hidden="true">
+            <div class="sky-stars" id="skyStars"></div>
+            <div class="sky-sun-moon" id="skyOrb"></div>
+            <div class="distant-city"></div>
+            <div class="road-surface">
+              <div class="road-markings"></div>
+              <div class="sim-bus-anim" id="simBusAnim">
+                <span class="bus-icon">🚌</span>
+                <span class="bus-badge">5-sanlı</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- THE SMART SHELTER STRUCTURE (Vector High-Precision Architecture) -->
+          <div class="shelter-structure-container">
+            <svg class="shelter-svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Aqıllı bándirgi konstrukciyalıq sızbası">
+              <defs>
+                <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="50%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+
+                <linearGradient id="solarPanelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0284c7" />
+                  <stop offset="40%" stop-color="#0369a1" />
+                  <stop offset="100%" stop-color="#075985" />
+                </linearGradient>
+
+                <linearGradient id="projectionBeamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(6, 182, 212, 0.75)" />
+                  <stop offset="60%" stop-color="rgba(14, 165, 233, 0.35)" />
+                  <stop offset="100%" stop-color="rgba(14, 165, 233, 0.05)" />
+                </linearGradient>
+
+                <linearGradient id="glassSurfaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255, 255, 255, 0.18)" />
+                  <stop offset="50%" stop-color="rgba(56, 189, 248, 0.12)" />
+                  <stop offset="100%" stop-color="rgba(15, 23, 42, 0.25)" />
+                </linearGradient>
+
+                <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="8" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+              </defs>
+
+              <!-- Foundation concrete floor -->
+              <polygon points="120,530 880,530 850,560 90,560" fill="#334155" stroke="#475569" stroke-width="2" />
+              <!-- Under-bench LED glow strip -->
+              <rect id="svgGroundGlow" x="140" y="525" width="700" height="6" fill="#00e5ff" opacity="0.8" filter="url(#glowFilter)" />
+
+              <!-- Main vertical steel columns -->
+              <rect x="220" y="160" width="18" height="370" fill="url(#metalGrad)" rx="3" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="520" y="160" width="18" height="370" fill="url(#metalGrad)" rx="3" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="780" y="160" width="18" height="370" fill="url(#metalGrad)" rx="3" stroke="#64748b" stroke-width="1.5"/>
+
+              <!-- Back tempered glass wall panels -->
+              <rect x="238" y="190" width="280" height="320" fill="url(#glassSurfaceGrad)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" rx="4"/>
+              <rect x="538" y="190" width="240" height="320" fill="url(#glassSurfaceGrad)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" rx="4"/>
+
+              <!-- Modern wooden bench with metal brackets -->
+              <rect x="250" y="440" width="260" height="14" fill="#b45309" rx="3" stroke="#d97706" stroke-width="1"/>
+              <rect x="250" y="460" width="260" height="8" fill="#92400e" rx="2"/>
+              <rect x="270" y="454" width="8" height="76" fill="#334155"/>
+              <rect x="490" y="454" width="8" height="76" fill="#334155"/>
+
+              <!-- SMART PROJECTOR GLASS PANEL (CENTERPIECE) -->
+              <g id="smartGlassGroup">
+                <!-- Tempered glass outer frame -->
+                <rect x="550" y="210" width="216" height="290" fill="rgba(8, 28, 48, 0.45)" stroke="#0ea5e9" stroke-width="2.5" rx="8" />
+                <rect x="554" y="214" width="208" height="282" fill="none" stroke="rgba(0, 229, 255, 0.35)" stroke-dasharray="6 4" rx="6" />
+
+                <!-- Projected Holographic HUD Information -->
+                <g id="projectedContentGlow" filter="url(#glowFilter)">
+                  <text x="568" y="242" fill="#00e5ff" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12">AQILLI BÁNDIRGI</text>
+                  <text x="735" y="242" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="end" id="hudClockMini">12:45</text>
+                  <line x1="565" y1="248" x2="750" y2="248" stroke="#00e5ff" stroke-width="1" opacity="0.6" />
+
+                  <!-- Bus #5 card -->
+                  <rect x="565" y="258" width="186" height="52" rx="5" fill="rgba(6, 182, 212, 0.15)" stroke="#06b6d4" stroke-width="1"/>
+                  <circle cx="582" cy="278" r="10" fill="#06b6d4" />
+                  <text x="582" y="282" fill="#042f2e" font-family="sans-serif" font-weight="900" font-size="11" text-anchor="middle">5</text>
+                  <text x="600" y="274" fill="#ffffff" font-family="sans-serif" font-weight="700" font-size="11">Temir jol vokzalı</text>
+                  <text x="600" y="292" fill="#a5f3fc" font-family="sans-serif" font-size="10">Keliwine: <tspan fill="#34d399" font-weight="bold" id="hudTimeMini1">2 min</tspan></text>
+
+                  <!-- Bus #14 card -->
+                  <rect x="565" y="318" width="186" height="52" rx="5" fill="rgba(30, 41, 59, 0.6)" stroke="#38bdf8" stroke-width="0.8"/>
+                  <circle cx="582" cy="338" r="10" fill="#0284c7" />
+                  <text x="582" y="342" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="11" text-anchor="middle">14</text>
+                  <text x="600" y="334" fill="#f1f5f9" font-family="sans-serif" font-weight="600" font-size="11">Góne qala emlewxanası</text>
+                  <text x="600" y="352" fill="#94a3b8" font-family="sans-serif" font-size="10">Keliwine: <tspan fill="#fbbf24" font-weight="bold" id="hudTimeMini2">7 min</tspan></text>
+
+                  <!-- Bus #22 card -->
+                  <rect x="565" y="378" width="186" height="48" rx="5" fill="rgba(30, 41, 59, 0.4)" stroke="#475569" stroke-width="0.8"/>
+                  <circle cx="582" cy="396" r="9" fill="#475569" />
+                  <text x="582" y="400" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="10" text-anchor="middle">22</text>
+                  <text x="600" y="394" fill="#cbd5e1" font-family="sans-serif" font-size="10.5">Oraylıq Bazar</text>
+                  <text x="600" y="410" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Keliwine: 14 min</text>
+
+                  <!-- Weather & AI Voice prompt -->
+                  <rect x="565" y="434" width="186" height="38" rx="4" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1"/>
+                  <text x="575" y="450" fill="#6ee7b7" font-size="10">🎙️ Soraw beriw ushın sóyleń:</text>
+                  <text x="575" y="464" fill="#a7f3d0" font-size="9.5" font-style="italic">«5-avtobus qashan keledi?»</text>
+                </g>
+              </g>
+
+              <!-- OVERHEAD PROJECTOR & ENCLOSURE HOUSING (VANDAL-PROOF) -->
+              <g id="projectorModule">
+                <rect x="610" y="152" width="96" height="34" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                <circle cx="630" cy="169" r="6" fill="#1e293b" stroke="#00e5ff" stroke-width="1.5" />
+                <circle id="projLens" cx="630" cy="169" r="3" fill="#00e5ff" filter="url(#glowFilter)"/>
+                <text x="646" y="173" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="9">PROEKTOR</text>
+
+                <!-- Projector light cone hitting the glass -->
+                <polygon id="svgLightCone" points="630,172 550,210 766,210" fill="url(#projectionBeamGrad)" opacity="0.85" />
+              </g>
+
+              <!-- AI VOICE ASSISTANT MICROPHONE & SPEAKER MODULE -->
+              <g id="voiceModuleGroup">
+                <rect x="445" y="230" width="56" height="74" rx="6" fill="#1e293b" stroke="#00e5ff" stroke-width="1.5"/>
+                <circle cx="473" cy="250" r="3" fill="#00e5ff" opacity="0.8"/>
+                <circle cx="463" cy="250" r="2" fill="#00e5ff" opacity="0.5"/>
+                <circle cx="483" cy="250" r="2" fill="#00e5ff" opacity="0.5"/>
+                <circle cx="473" cy="260" r="2" fill="#00e5ff" opacity="0.6"/>
+                <circle cx="463" cy="260" r="1.5" fill="#00e5ff" opacity="0.4"/>
+                <circle cx="483" cy="260" r="1.5" fill="#00e5ff" opacity="0.4"/>
+                <rect x="469" y="274" width="8" height="14" rx="4" fill="#10b981"/>
+                <path d="M465 282 a 8 8 0 0 0 16 0" fill="none" stroke="#10b981" stroke-width="1.5"/>
+                <line x1="473" y1="290" x2="473" y2="296" stroke="#10b981" stroke-width="1.5"/>
+                <text x="473" y="242" fill="#38bdf8" font-family="sans-serif" font-size="8" font-weight="bold" text-anchor="middle">JI DAWIS</text>
+              </g>
+
+              <!-- NIGHT SECURITY CAMERA (CCTV) -->
+              <g id="cctvCameraGroup">
+                <rect x="238" y="156" width="30" height="20" rx="3" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+                <circle cx="253" cy="172" r="5" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+                <circle id="cctvBlink" cx="262" cy="162" r="2" fill="#ef4444"/>
+              </g>
+
+              <!-- ROOF CANOPY & SOLAR PANELS -->
+              <g id="roofCanopyGroup">
+                <polygon points="180,160 840,160 810,140 150,140" fill="url(#metalGrad)" stroke="#475569" stroke-width="2"/>
+                <polygon points="200,140 800,140 780,105 220,105" fill="url(#solarPanelGrad)" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="280" y1="138" x2="295" y2="107" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                <line x1="360" y1="138" x2="370" y2="107" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                <line x1="440" y1="138" x2="445" y2="107" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                <line x1="520" y1="138" x2="520" y2="107" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                <line x1="600" y1="138" x2="595" y2="107" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                <line x1="680" y1="138" x2="670" y2="107" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                <line x1="740" y1="138" x2="725" y2="107" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+                <line x1="210" y1="122" x2="790" y2="122" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+
+                <rect x="230" y="112" width="110" height="20" rx="3" fill="rgba(15, 23, 42, 0.85)" stroke="#10b981" stroke-width="1"/>
+                <circle cx="242" cy="122" r="4" fill="#10b981"/>
+                <text x="252" y="126" fill="#34d399" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="bold">☀️ 94% 450W</text>
+              </g>
+
+              <!-- LED Ceiling Ambient Strip -->
+              <line id="svgLedStrip" x1="200" y1="162" x2="820" y2="162" stroke="#ffffff" stroke-width="4" filter="url(#glowFilter)" opacity="0.9"/>
+
+              <!-- ACCESSIBLE INTERACTIVE HOTSPOTS (Keyboard + Screen Reader friendly) -->
+              <!-- Hotspot 1 -->
+              <g class="interactive-hotspot" tabindex="0" role="button" aria-label="1-bólek: Proektorlı shıyshe haqqında maǵlıwmat" onclick="showHotspotInfo('projector')" onkeydown="handleHotspotKey(event, 'projector')">
+                <circle cx="658" cy="205" r="26" fill="transparent" pointer-events="all"/>
+                <circle cx="658" cy="205" r="14" fill="#00e5ff" filter="url(#glowFilter)"/>
+                <circle cx="658" cy="205" r="11" fill="#0f172a"/>
+                <text x="658" y="210" fill="#00e5ff" font-weight="bold" font-size="12" text-anchor="middle">1</text>
+              </g>
+
+              <!-- Hotspot 2 -->
+              <g class="interactive-hotspot" tabindex="0" role="button" aria-label="2-bólek: Quyash paneli hám batareya" onclick="showHotspotInfo('solar')" onkeydown="handleHotspotKey(event, 'solar')">
+                <circle cx="500" cy="95" r="26" fill="transparent" pointer-events="all"/>
+                <circle cx="500" cy="95" r="14" fill="#10b981" filter="url(#glowFilter)"/>
+                <circle cx="500" cy="95" r="11" fill="#0f172a"/>
+                <text x="500" y="100" fill="#10b981" font-weight="bold" font-size="12" text-anchor="middle">2</text>
+              </g>
+
+              <!-- Hotspot 3 -->
+              <g class="interactive-hotspot" tabindex="0" role="button" aria-label="3-bólek: Dawıslı jasalma intellekt járdemshisi" onclick="showHotspotInfo('voice')" onkeydown="handleHotspotKey(event, 'voice')">
+                <circle cx="473" cy="215" r="26" fill="transparent" pointer-events="all"/>
+                <circle cx="473" cy="215" r="14" fill="#f59e0b" filter="url(#glowFilter)"/>
+                <circle cx="473" cy="215" r="11" fill="#0f172a"/>
+                <text x="473" y="220" fill="#f59e0b" font-weight="bold" font-size="12" text-anchor="middle">3</text>
+              </g>
+
+              <!-- Hotspot 4 -->
+              <g class="interactive-hotspot" tabindex="0" role="button" aria-label="4-bólek: Baqlaw kamerası hám LED jaqtılıq" onclick="showHotspotInfo('security')" onkeydown="handleHotspotKey(event, 'security')">
+                <circle cx="215" cy="155" r="26" fill="transparent" pointer-events="all"/>
+                <circle cx="215" cy="155" r="14" fill="#ec4899" filter="url(#glowFilter)"/>
+                <circle cx="215" cy="155" r="11" fill="#0f172a"/>
+                <text x="215" y="160" fill="#ec4899" font-weight="bold" font-size="12" text-anchor="middle">4</text>
+              </g>
+
+              <!-- Hotspot 5 -->
+              <g class="interactive-hotspot" tabindex="0" role="button" aria-label="5-bólek: Vandalizmge qarsı karkas" onclick="showHotspotInfo('frame')" onkeydown="handleHotspotKey(event, 'frame')">
+                <circle cx="340" cy="450" r="26" fill="transparent" pointer-events="all"/>
+                <circle cx="340" cy="450" r="14" fill="#8b5cf6" filter="url(#glowFilter)"/>
+                <circle cx="340" cy="450" r="11" fill="#0f172a"/>
+                <text x="340" y="455" fill="#8b5cf6" font-weight="bold" font-size="12" text-anchor="middle">5</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Hotspot Accessible Dialog Card & Backdrop -->
+          <div class="hotspot-backdrop" id="hotspotBackdrop" onclick="closeHotspotInfo()" aria-hidden="true"></div>
+          <div class="hotspot-detail-card" id="hotspotCard" role="dialog" aria-modal="true" aria-labelledby="hotspotTitle">
+            <button class="close-card-btn" onclick="closeHotspotInfo()" aria-label="Jabıw (Esc)">✕</button>
+            <div class="h-badge" id="hotspotBadge">Bólek 1</div>
+            <h3 class="h-title" id="hotspotTitle">Proektorlı Shıyshe Sistemi</h3>
+            <p class="h-desc" id="hotspotDesc">
+              Ádettegi qımbat monitorlar ornına tóbedegi qorǵalǵan proektor shıyshege jaqtılıq túsiredi. 
+              Sınıwǵa shıdamlı, arzan hám vandalizmge qarsı qorǵalǵan.
+            </p>
+            <div class="h-meta-grid" id="hotspotMeta">
+              <div class="h-meta-item">
+                <span class="m-k" data-i18n="lbl_cost">Baha shıǵını:</span>
+                <span class="m-v" id="hotspotCost">2 000 000 som</span>
+              </div>
+              <div class="h-meta-item">
+                <span class="m-k" data-i18n="lbl_adv">Abzallıǵı:</span>
+                <span class="m-v" id="hotspotAdv">3–4 ese arzan, shıdamlı</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hotspot-legend">
+          <span class="legend-hint" data-i18n="legend_hint">Komponentlerdi tańlap tolıq maǵlıwmat alıń:</span>
+          <div class="legend-tags">
+            <button class="tag-btn" onclick="showHotspotInfo('projector')" data-i18n="tag_1">① Proektor & Shıyshe</button>
+            <button class="tag-btn" onclick="showHotspotInfo('solar')" data-i18n="tag_2">② Quyash paneli & Batareya</button>
+            <button class="tag-btn" onclick="showHotspotInfo('voice')" data-i18n="tag_3">③ Dawıslı JI Járdemshi</button>
+            <button class="tag-btn" onclick="showHotspotInfo('security')" data-i18n="tag_4">④ Baqlaw kamerası & LED</button>
+            <button class="tag-btn" onclick="showHotspotInfo('frame')" data-i18n="tag_5">⑤ Karkas & Konstrukciya</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PROJECTOR GLASS HUD INTERFACE -->
+    <section class="section projector-section" id="projector-hud" aria-labelledby="hudHeading">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="badge_sec_2">2-Bólim: Proektorlı Shıyshe</span>
+          <h2 class="section-title" id="hudHeading" data-i18n="sec_2_title">Jolawshı Kóretuǵın Shıyshe Interfeysi (HUD)</h2>
+          <p class="section-desc" data-i18n="sec_2_desc">
+            Smartfonı joq, quwatı tawsılǵan yamasa qısta telefon shıǵarıw qıyın bolǵan jolawshılar
+            avtobustıń keliw waqtın bándirginiń shıyshesinen birden kóre aladı.
+          </p>
+        </div>
+
+        <div class="hud-interactive-wrapper">
+          <!-- Glass Panel HUD Frame -->
+          <div class="hud-glass-screen" role="region" aria-label="Proekciyalıq shıyshe ekrani">
+            <!-- HUD Top Header -->
+            <div class="hud-top-bar">
+              <div class="hud-stop-name">
+                <span class="hud-pin-icon" aria-hidden="true">📍</span>
+                <div>
+                  <div class="stop-name-title" data-i18n="stop_name">TOQTAW: «ORAYLÍQ UNIVERSITET»</div>
+                  <div class="stop-sub" data-i18n="stop_sub">Nókis qalası • Qaraqalpaqstan kóshesi</div>
+                </div>
+              </div>
+              <div class="hud-clock-weather">
+                <div class="hud-time" id="hudDigitalClock" aria-live="off">14:32:05</div>
+                <div class="hud-weather" data-i18n="hud_weather">24°C • Ashıq hawa</div>
+              </div>
+            </div>
+
+            <!-- Main Route Tracker Cards -->
+            <div class="hud-routes-grid">
+              <!-- Route 5 -->
+              <div class="route-hud-card urgent">
+                <div class="route-number-box route-5">5</div>
+                <div class="route-details">
+                  <div class="route-dest">
+                    <span class="badge-route-type" data-i18n="rt_city">Qala ishlik</span>
+                    <strong class="route-name">Temir jol vokzalı — Botanika baǵı</strong>
+                  </div>
+                  <div class="route-path-visual" aria-hidden="true">
+                    <span class="node passed">Bazar</span>
+                    <span class="path-line active"></span>
+                    <span class="node active">Universitet (Házir)</span>
+                    <span class="path-line"></span>
+                    <span class="node">Vokzal</span>
+                  </div>
+                </div>
+                <div class="route-eta">
+                  <span class="eta-label" data-i18n="lbl_eta">Keliwine:</span>
+                  <span class="eta-time" id="route5Eta">1 min 45 sek</span>
+                  <span class="eta-status blink" data-i18n="stat_arriving">🟢 Keliwde</span>
+                </div>
+              </div>
+
+              <!-- Route 14 -->
+              <div class="route-hud-card normal">
+                <div class="route-number-box route-14">14</div>
+                <div class="route-details">
+                  <div class="route-dest">
+                    <span class="badge-route-type" data-i18n="rt_express">Ekspress</span>
+                    <strong class="route-name">Góne qala — Qalalıq emlewxana</strong>
+                  </div>
+                  <div class="route-path-visual" aria-hidden="true">
+                    <span class="node passed">Aydın jol</span>
+                    <span class="path-line"></span>
+                    <span class="node">Universitet</span>
+                    <span class="path-line"></span>
+                    <span class="node">Emlewxana</span>
+                  </div>
+                </div>
+                <div class="route-eta">
+                  <span class="eta-label" data-i18n="lbl_eta">Keliwine:</span>
+                  <span class="eta-time" id="route14Eta">7 min</span>
+                  <span class="eta-status" data-i18n="stat_en_route">🟡 Jolda (GPS)</span>
+                </div>
+              </div>
+
+              <!-- Route 22 -->
+              <div class="route-hud-card normal">
+                <div class="route-number-box route-22">22</div>
+                <div class="route-details">
+                  <div class="route-dest">
+                    <span class="badge-route-type" data-i18n="rt_city">Qala ishlik</span>
+                    <strong class="route-name">Oraylıq Bazar — Aeroport</strong>
+                  </div>
+                  <div class="route-path-visual" aria-hidden="true">
+                    <span class="node passed">26-mikrorayon</span>
+                    <span class="path-line"></span>
+                    <span class="node">Universitet</span>
+                    <span class="path-line"></span>
+                    <span class="node">Aeroport</span>
+                  </div>
+                </div>
+                <div class="route-eta">
+                  <span class="eta-label" data-i18n="lbl_eta">Keliwine:</span>
+                  <span class="eta-time" id="route22Eta">14 min</span>
+                  <span class="eta-status" data-i18n="stat_sched">🟡 Kestede</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- HUD Bottom Marquee / Alert Bar -->
+            <div class="hud-ticker-bar" aria-live="polite">
+              <span class="ticker-badge" data-i18n="badge_alert">RÁSMIY XABAR</span>
+              <div class="ticker-scroll">
+                <span id="tickerContent">
+                  5-sanlı avtobus jańa qatnaw kestesi boyınsha 7 minutlıq aralıq penen háreketlenbekte. • 
+                  Dawıslı járdemshiden paydalanıw ushın bándirginiń mikrofonına soraw beriń. • 
+                  Quyash quwatı: 92% • Taza ekologiyalıq transport sisteması.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- HUD Simulator Sidebar Controls -->
+          <div class="hud-controls-sidebar">
+            <h3 class="sidebar-title" data-i18n="hud_sim_title">HUD Simulyatorı</h3>
+            <p class="sidebar-desc" data-i18n="hud_sim_desc">
+              GPS hám server maǵlıwmatları ózgergende shıyshedegi maǵlıwmat qalay jańalanatuǵının tekseriń:
+            </p>
+
+            <div class="sim-actions-list">
+              <button class="btn btn-secondary w-full" onclick="refreshBusData()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                <span data-i18n="btn_gps_refresh">GPS maǵlıwmatların jańalaw</span>
+              </button>
+              <button class="btn btn-secondary w-full" onclick="simulateDelay()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="btn_delay_sim">Avtobus keshigiwin kórsetiw</span>
+              </button>
+              <button class="btn btn-secondary w-full" onclick="triggerUrgentAlert()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span data-i18n="btn_alert_sim">Qala xabarlandırıwın jiberiw</span>
+              </button>
+            </div>
+
+            <div class="hud-spec-box">
+              <h4 data-i18n="spec_title">Optikalıq proekciya texnologiyası:</h4>
+              <ul>
+                <li><strong data-i18n="spec_1_k">Optikalıq plyonka:</strong> <span data-i18n="spec_1_v">Shıyshege jabıstırılǵan nanoplonka</span></li>
+                <li><strong data-i18n="spec_2_k">Kóriw múyeshi:</strong> <span data-i18n="spec_2_v">178° (hár tárepten anıq kórinedi)</span></li>
+                <li><strong data-i18n="spec_3_k">Kún jaqtısında:</strong> <span data-i18n="spec_3_v">3500 ANSI lümen kontrast</span></li>
+                <li><strong data-i18n="spec_4_k">Shıdamlılıq:</strong> <span data-i18n="spec_4_v">Shıyshe sınsa da, proektor qáwipsiz</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AI VOICE ASSISTANT -->
+    <section class="section voice-section" id="voice-ai" aria-labelledby="voiceHeading">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="badge_sec_3">3-Bólim: Jasalma Intellekt</span>
+          <h2 class="section-title" id="voiceHeading" data-i18n="sec_3_title">Dawıslı Járdemshi (JI) — Hámme ushın Qolaylıq</h2>
+          <p class="section-desc" data-i18n="sec_3_desc">
+            Jolawshı dawıs arqalı soraw berip, qaysı avtobus qay jerge baratuǵının hám neshe minutta keletuǵının
+            esite aladı. Jası úlkenler, balalar hám kóriw qábileti tómen puqaralar ushın teńi joq sheshim.
+          </p>
+        </div>
+
+        <div class="voice-assistant-grid">
+          <!-- Voice Interactive Widget -->
+          <div class="voice-console-card">
+            <div class="console-top">
+              <div class="assistant-avatar" aria-hidden="true">
+                <span class="pulse-ring"></span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="23"/>
+                  <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="assistant-name" data-i18n="asst_name">Aqıllı Bándirgi Dawıslı Járdemshisi</h3>
+                <span class="assistant-status" data-i18n="asst_status">🟢 Dawıstı esitiwge tayar (Qaraqalpaq tilinde)</span>
+              </div>
+            </div>
+
+            <!-- Waveform Visualizer -->
+            <div class="waveform-container" aria-hidden="true">
+              <canvas id="voiceWaveCanvas" width="500" height="90"></canvas>
+              <div class="wave-overlay-text" id="waveStatusText" data-i18n="wave_idle">Soraw beriw ushın túymeni basıń</div>
+            </div>
+
+            <!-- Push-to-Talk Button -->
+            <div class="talk-controls">
+              <button class="btn-talk" id="btnTalk" onclick="startVoiceInteraction()" aria-label="Dawıslı soraw beriw">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="23"/>
+                </svg>
+                <span id="talkBtnText" data-i18n="btn_talk">Soraw beriw (Mikrofon)</span>
+              </button>
+            </div>
+
+            <!-- Sample Preset Questions -->
+            <div class="preset-queries">
+              <span class="preset-label" data-i18n="preset_lbl">Tayar soraw úlgileri (basıp kóriń):</span>
+              <div class="query-chips">
+                <button class="chip-btn" onclick="askPresetQuestion('5-avtobus qashan keledi?')">
+                  «5-avtobus qashan keledi?»
+                </button>
+                <button class="chip-btn" onclick="askPresetQuestion('Bazarǵa qaysı avtobus baradı?')">
+                  «Bazarǵa qaysı avtobus baradı?»
+                </button>
+                <button class="chip-btn" onclick="askPresetQuestion('Emlewxanaǵa qalay baraman?')">
+                  «Emlewxanaǵa qalay baraman?»
+                </button>
+                <button class="chip-btn" onclick="askPresetQuestion('Quyash batareyası quwatı qansha?')">
+                  «Quyash batareyası quwatı qansha?»
+                </button>
+                <button class="chip-btn" onclick="askPresetQuestion('Nege monitor emes, proektor?')">
+                  «Nege monitor emes, proektor?»
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Dialogue Box -->
+            <div class="dialogue-box" id="dialogueBox" aria-live="polite">
+              <div class="dialogue-msg assistant">
+                <div class="msg-bubble">
+                  <strong>Aqıllı Járdemshi:</strong> Assalawma áleykum! Men Aqıllı Bándirginiń dawıslı járdemshisimen. Qaysı avtobus yamasa baǵdar boyınsha sorawıńız bar?
+                </div>
+                <span class="msg-time">Házir</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Benefits of Voice AI for Citizens -->
+          <div class="voice-advantages-card">
+            <h3 data-i18n="voice_who_title">Dawıslı járdemshi kimlerge paydalı?</h3>
+            
+            <div class="adv-list">
+              <div class="adv-item">
+                <div class="adv-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg>
+                </div>
+                <div class="adv-content">
+                  <h4 data-i18n="v_adv1_t">Jası úlken puqaralar ushın</h4>
+                  <p data-i18n="v_adv1_p">Smartfonda qosımsha ashıw yamasa kishi jazıwlardı kózáynek penen oqıw zárúrligi joq. Ápiwayı dawıs penen sorap, anıq juwap aladı.</p>
+                </div>
+              </div>
+
+              <div class="adv-item">
+                <div class="adv-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <div class="adv-content">
+                  <h4 data-i18n="v_adv2_t">Kóriw qábileti tómen jolawshılar</h4>
+                  <p data-i18n="v_adv2_p">Ekranǵa qaramastan, avtobustıń nomerin hám neshe minuttan keyin keliwin tolıq dawıslı esite aladı. Inklyuziv qalalıq ortalıq.</p>
+                </div>
+              </div>
+
+              <div class="adv-item">
+                <div class="adv-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <div class="adv-content">
+                  <h4 data-i18n="v_adv3_t">Mektep oqıwshıları hám balalar</h4>
+                  <p data-i18n="v_adv3_p">Telefonı joq yamasa zaryadı óship qalǵan jaǵdayda da úyine baratuǵın avtobustı ańsat tabadı.</p>
+                </div>
+              </div>
+
+              <div class="adv-item">
+                <div class="adv-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4"/></svg>
+                </div>
+                <div class="adv-content">
+                  <h4 data-i18n="v_adv4_t">Qıs mezgili hám qolaysız hawa rayı</h4>
+                  <p data-i18n="v_adv4_p">Qolǵaptı sheshiw, telefon shıǵarıp suwıqta uslap turıw kerek emes. Bándirgi mikrofonı hámme nárseni ózi aytıp beredi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ADVANTAGES & COMPARISON -->
+    <section class="section advantages-section" id="advantages" aria-labelledby="advHeading">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="badge_sec_4">4-Bólim: Parqı hám Abzallıqları</span>
+          <h2 class="section-title" id="advHeading" data-i18n="sec_4_title">Basqa Bándirgilerden Ne Menen Parıqlanadı?</h2>
+          <p class="section-desc" data-i18n="sec_4_desc">
+            Búgingi kúnleri avtobus ornın telefondaǵı qosımshadan kóriw bar. 
+            Biziń modelimiz arzanlıǵı, vandalizmge shıdamlılıǵı hám dawıslı járdemshisi menen parıqlanadı.
+          </p>
+        </div>
+
+        <!-- Direct Comparison Table -->
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="th_metric">Kórsetkishler</th>
+                <th scope="col" class="col-traditional" data-i18n="th_trad">Ápiwayı monitorlı bándirgiler</th>
+                <th scope="col" class="col-smart" data-i18n="th_smart">Biz usınıp atırǵan Aqıllı Bándirgi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="row_1_k">Ekran & Kórsetiw texnologiyası</strong></td>
+                <td data-i18n="row_1_v1">Sırtqı LCD / LED monitor (qımbat hám shala)</td>
+                <td><span class="highlight-good" data-i18n="row_1_v2">Proektorlı shıyshe (tóbede jabıq korpus)</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="row_2_k">Vandalizmge shıdamlılıq</strong></td>
+                <td data-i18n="row_2_v1">Tómen (tas tiyse yamasa urılsa monitor sınadı)</td>
+                <td><span class="highlight-good" data-i18n="row_2_v2">Joqarı (shıyshe sınsa da proektorǵa zıyan jetpeydi)</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="row_3_k">Almastırıw & Ońlaw bahası</strong></td>
+                <td data-i18n="row_3_v1">Júdá qımbat (pútin ekran 8–15 mln som)</td>
+                <td><span class="highlight-good" data-i18n="row_3_v2">Arzan (ápiwayı qorǵawshı shıyshe hám plyonka)</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="row_4_k">Dawıslı járdemshi (JI)</strong></td>
+                <td data-i18n="row_4_v1">Joq (tek jazıw kórinedi)</td>
+                <td><span class="highlight-good" data-i18n="row_4_v2">Bar (dawıs penen soraw-juwap, jası úlkenlerge ańsat)</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="row_5_k">Elektr quwat támiynatı</strong></td>
+                <td data-i18n="row_5_v1">Tek qalalıq tarmaq (tok óshse óship qaladı)</td>
+                <td><span class="highlight-good" data-i18n="row_5_v2">Avtonom quyash paneli + akkumulyator batareyası</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="row_6_k">Telefonsız paydalanıw</strong></td>
+                <td data-i18n="row_6_v1">Tek qolaysız ekran kestesi</td>
+                <td><span class="highlight-good" data-i18n="row_6_v2">Tolıq interaktiv keste + dawıslı baǵdar kórsetiw</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="row_7_k">Pilot ornatıw bahası</strong></td>
+                <td data-i18n="row_7_v1">60 000 000 – 120 000 000 som</td>
+                <td><span class="highlight-good" data-i18n="row_7_v2">Tek 20 000 000 som (3–5 ese arzan)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6 Core Reasons Grid -->
+        <div class="reasons-grid">
+          <div class="reason-card">
+            <div class="reason-num">01</div>
+            <h3 data-i18n="r1_t">Aldın ala maǵlıwmat</h3>
+            <p data-i18n="r1_p">Jolawshı avtobustıń keliw waqtın shıysheden hám dawıslı járdemshiden aldın ala anıq biledi.</p>
+          </div>
+          <div class="reason-card">
+            <div class="reason-num">02</div>
+            <h3 data-i18n="r2_t">Hámme ushın qolaylıq</h3>
+            <p data-i18n="r2_p">Dawıslı járdemshi jası úlkenler, balalar hám qala miymanları ushın baǵdar tabıwdı ańsatlastıradı.</p>
+          </div>
+          <div class="reason-card">
+            <div class="reason-num">03</div>
+            <h3 data-i18n="r3_t">Energiya únemlew</h3>
+            <p data-i18n="r3_p">Quyash energiyası qalalıq elektr tarmaǵına baylanıslılıqtı azaytıp, tolıq avtonom isleydi.</p>
+          </div>
+          <div class="reason-card">
+            <div class="reason-num">04</div>
+            <h3 data-i18n="r4_t">Qáwipsiz kútiw ortalıǵı</h3>
+            <p data-i18n="r4_p">Keshki LED jaqtılıq hám baqlaw kamerası bándirgide qáwipsiz, jaqtı ortalıq qáliplestiredi.</p>
+          </div>
+          <div class="reason-card">
+            <div class="reason-num">05</div>
+            <h3 data-i18n="r5_t">Ashıq transport sisteması</h3>
+            <p data-i18n="r5_p">Qalalıq jámiyetlik transport haqqında maǵlıwmat ashıqlıǵın arttıradı hám xızmet sapasın kóteredi.</p>
+          </div>
+          <div class="reason-card">
+            <div class="reason-num">06</div>
+            <h3 data-i18n="r6_t">Pilot sınaw múmkinshiligi</h3>
+            <p data-i18n="r6_p">Birden barlıq qalada emes, aldın adam kóp jıynalatuǵın 1–3 toqtawda sınaqtan ótkeriwge boladı.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: TECHNICAL ARCHITECTURE -->
+    <section class="section architecture-section" id="architecture" aria-labelledby="archHeading">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="badge_sec_5">5-Bólim: Texnikalıq Dúzilis</span>
+          <h2 class="section-title" id="archHeading" data-i18n="sec_5_title">Sistema Qalay Isleydi?</h2>
+          <p class="section-desc" data-i18n="sec_5_desc">
+            Jolawshıǵa kórinetuǵın hám esitiletuǵın nátiyje 5 texnikalıq basqıshtıń 
+            óz-ara úzliksiz birgelikte islewine baylanıslı.
+          </p>
+        </div>
+
+        <div class="pipeline-flow-container">
+          <!-- Step 1 -->
+          <div class="flow-step-card" tabindex="0" role="button" onclick="highlightPipelineStep(1)" onkeydown="if(event.key==='Enter') highlightPipelineStep(1)">
+            <div class="step-badge" data-i18n="step_1">1-basqısh</div>
+            <div class="step-icon" aria-hidden="true">🛰️</div>
+            <h4 data-i18n="s1_t">Avtobus GPS-i</h4>
+            <p data-i18n="s1_p">Avtobusqa ornatılǵan GPS treker anıq koordinatalardı hár 3 sekundta jiberip turadı.</p>
+            <div class="step-tech">GPS / GLONASS Moduli</div>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">➔</div>
+
+          <!-- Step 2 -->
+          <div class="flow-step-card" tabindex="0" role="button" onclick="highlightPipelineStep(2)" onkeydown="if(event.key==='Enter') highlightPipelineStep(2)">
+            <div class="step-badge" data-i18n="step_2">2-basqısh</div>
+            <div class="step-icon" aria-hidden="true">🖥️</div>
+            <h4 data-i18n="s2_t">Transport Serveri</h4>
+            <p data-i18n="s2_p">Kelgen maǵlıwmatlardı qayta islep, jol kepeligin esapqa alıp keliw waqtın belgileydi.</p>
+            <div class="step-tech">Bulutlı Server / API</div>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">➔</div>
+
+          <!-- Step 3 -->
+          <div class="flow-step-card active-pulse" tabindex="0" role="button" onclick="highlightPipelineStep(3)" onkeydown="if(event.key==='Enter') highlightPipelineStep(3)">
+            <div class="step-badge" data-i18n="step_3">3-basqısh</div>
+            <div class="step-icon" aria-hidden="true">🧠</div>
+            <h4 data-i18n="s3_t">Basqarıw blogı + JI</h4>
+            <p data-i18n="s3_p">Bándirginiń oraylıq kontrolleri maǵlıwmattı qabıllap, súwret hám dawısqa tayarlaydı.</p>
+            <div class="step-tech">Mikrokompyuter + JI Modeli</div>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">➔</div>
+
+          <!-- Step 4 -->
+          <div class="flow-step-card" tabindex="0" role="button" onclick="highlightPipelineStep(4)" onkeydown="if(event.key==='Enter') highlightPipelineStep(4)">
+            <div class="step-badge" data-i18n="step_4">4-basqısh</div>
+            <div class="step-icon" aria-hidden="true">📽️</div>
+            <h4 data-i18n="s4_t">Proektorlı shıyshe</h4>
+            <p data-i18n="s4_p">Keliw waqtı hám baǵdarlardı shıyshedegi optikalıq plyonkaǵa kórkem túsiredi.</p>
+            <div class="step-tech">Laser/LED Proektor</div>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">➔</div>
+
+          <!-- Step 5 -->
+          <div class="flow-step-card" tabindex="0" role="button" onclick="highlightPipelineStep(5)" onkeydown="if(event.key==='Enter') highlightPipelineStep(5)">
+            <div class="step-badge" data-i18n="step_5">5-basqısh</div>
+            <div class="step-icon" aria-hidden="true">🔋</div>
+            <h4 data-i18n="s5_t">Quyash + Batareya</h4>
+            <p data-i18n="s5_p">Barlıq elektron qurılmalardı turaqlı taza elektr energiyası menen támiyinleydi.</p>
+            <div class="step-tech">450W Panel + MPPT Kontroller</div>
+          </div>
+        </div>
+
+        <div class="info-alert-box">
+          <div class="alert-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <div>
+            <strong data-i18n="alert_important_title">Eń áhmiyetli shárt:</strong>
+            <span data-i18n="alert_important_desc">GPS hám real waqıttaǵı transport maǵlıwmatı boyınsha operator kelisimi bolmasa, sistema tek kesteni kórsetedi. Tolıq real waqıt rejimi ushın qala transport sisteması menen integraciya kerek boladı.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FINANCES & BUSINESS MODEL -->
+    <section class="section finances-section" id="finances" aria-labelledby="finHeading">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="badge_sec_6">6-Bólim: Byudjet hám Biznes Modeli</span>
+          <h2 class="section-title" id="finHeading" data-i18n="sec_6_title">Shıǵınlar hám Satıw Esabı</h2>
+          <p class="section-desc" data-i18n="sec_6_desc">
+            1 dana pilot aqıllı bándirginiń tolıq smetası hám 100 mln somlıq joybardı ámelge asırıw modelleri.
+          </p>
+        </div>
+
+        <div class="finance-grid">
+          <!-- Cost Breakdown Table (20 mln) -->
+          <div class="cost-table-card">
+            <div class="card-head">
+              <h3 data-i18n="cost_table_title">Bir dana bándirgini jasaw shıǵını: 20 000 000 som</h3>
+              <span class="tag-model" data-i18n="tag_pilot">Pilot Byudjeti</span>
+            </div>
+            <div class="table-scroll">
+              <table class="cost-table">
+                <thead>
+                  <tr>
+                    <th scope="col">№</th>
+                    <th scope="col" data-i18n="th_item_name">Shıǵın ataması</th>
+                    <th scope="col" data-i18n="th_item_qty">Muǵdarı</th>
+                    <th scope="col" data-i18n="th_item_price">Baha (som)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Metall karkas hám konstrukciya</td>
+                    <td>1 komplekt</td>
+                    <td class="num">4 500 000</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Tóbe hám quyash panelin bekkemlew</td>
+                    <td>1 komplekt</td>
+                    <td class="num">2 500 000</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Qorǵawshı shıyshe paneller</td>
+                    <td>1 komplekt</td>
+                    <td class="num">1 500 000</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Otırǵısh (orındıq)</td>
+                    <td>1 dana</td>
+                    <td class="num">1 000 000</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>Quyash paneli</td>
+                    <td>1 dana</td>
+                    <td class="num">1 500 000</td>
+                  </tr>
+                  <tr>
+                    <td>6</td>
+                    <td>Batareya (akkumulyator)</td>
+                    <td>1 dana</td>
+                    <td class="num">1 200 000</td>
+                  </tr>
+                  <tr>
+                    <td>7</td>
+                    <td>Kontroller / inverter</td>
+                    <td>1 komplekt</td>
+                    <td class="num">800 000</td>
+                  </tr>
+                  <tr>
+                    <td>8</td>
+                    <td>Proektor hám proekciyalıq plyonka</td>
+                    <td>1 komplekt</td>
+                    <td class="num">2 000 000</td>
+                  </tr>
+                  <tr>
+                    <td>9</td>
+                    <td>GPS moduli hám dawıslı járdemshi (mikrofon, dinamik)</td>
+                    <td>1 komplekt</td>
+                    <td class="num">500 000</td>
+                  </tr>
+                  <tr>
+                    <td>10</td>
+                    <td>Baqlaw kamerası</td>
+                    <td>1 dana</td>
+                    <td class="num">800 000</td>
+                  </tr>
+                  <tr>
+                    <td>11</td>
+                    <td>LED jaqtılıq</td>
+                    <td>1 komplekt</td>
+                    <td class="num">400 000</td>
+                  </tr>
+                  <tr>
+                    <td>12</td>
+                    <td>Kabel, qorǵaw hám montaj materialı</td>
+                    <td>1 komplekt</td>
+                    <td class="num">500 000</td>
+                  </tr>
+                  <tr>
+                    <td>13</td>
+                    <td>Fundament hám ornatıw jumısı</td>
+                    <td>1 jumıs</td>
+                    <td class="num">1 800 000</td>
+                  </tr>
+                  <tr>
+                    <td>14</td>
+                    <td>Jetkeriw hám logistika</td>
+                    <td>1 jumıs</td>
+                    <td class="num">500 000</td>
+                  </tr>
+                  <tr>
+                    <td>15</td>
+                    <td>Kútpegen shıǵın rezervi</td>
+                    <td>1 rezerv</td>
+                    <td class="num">500 000</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="total-row">
+                    <td colspan="3"><strong data-i18n="lbl_total_pilot">JÁMI PILOT BYUDJETI:</strong></td>
+                    <td class="num"><strong>20 000 000 som</strong></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="pie-summary">
+              <span class="pie-badge" data-i18n="share_const">Konstrukciya: 47.5%</span>
+              <span class="pie-badge" data-i18n="share_elec">Elektronika & Energiya: 36%</span>
+              <span class="pie-badge" data-i18n="share_mont">Montaj & Logistika: 16.5%</span>
+            </div>
+          </div>
+
+          <!-- Business Sales Scenarios (100 mln) -->
+          <div class="scenarios-container">
+            <div class="scenario-card card-a">
+              <div class="sc-badge" data-i18n="sc_a_badge">A SCENARIYI</div>
+              <h3 data-i18n="sc_a_title">Tek Joybar Huqıqı / Hújjetlerdi Satıw</h3>
+              <div class="price-callout">
+                <div class="price-val">100 000 000 <small>som</small></div>
+                <div class="price-sub" data-i18n="sc_rev_lbl">Joybardı satıw bahasınan túsim</div>
+              </div>
+              <ul class="sc-breakdown">
+                <li><span data-i18n="sc_prep_cost">Tayarlawǵa ketken shıǵın:</span> <strong class="num">12 000 000 som</strong></li>
+                <li><span data-i18n="sc_prep_inc1">Izertlew, 3D dizayn, elektr esap:</span> <strong data-i18n="val_inc">Qamralǵan</strong></li>
+                <li><span data-i18n="sc_prep_inc2">Proekciya hám dawıslı demo:</span> <strong data-i18n="val_inc">Qamralǵan</strong></li>
+              </ul>
+              <div class="profit-box green">
+                <span class="p-lbl" data-i18n="sc_a_margin">Aldın ala qalatuǵın ayırma (Marja: 88%):</span>
+                <span class="p-val num">88 000 000 som</span>
+              </div>
+            </div>
+
+            <div class="scenario-card card-b">
+              <div class="sc-badge blue" data-i18n="sc_b_badge">B SCENARIYI</div>
+              <h3 data-i18n="sc_b_title">Joybar + 1 Dana Pilot Bándirgi</h3>
+              <div class="price-callout">
+                <div class="price-val">100 000 000 <small>som</small></div>
+                <div class="price-sub" data-i18n="sc_b_sub">Joybar hám tayar fizikalıq toqtaw</div>
+              </div>
+              <ul class="sc-breakdown">
+                <li><span data-i18n="sc_prep_cost">Joybardı tayarlaw shıǵını:</span> <strong class="num">12 000 000 som</strong></li>
+                <li><span data-i18n="sc_build_cost">1 dana bándirgini jasaw shıǵını:</span> <strong class="num">20 000 000 som</strong></li>
+                <li><span data-i18n="sc_total_spent">Jámi ketken shıǵın:</span> <strong class="num">32 000 000 som</strong></li>
+              </ul>
+              <div class="profit-box blue">
+                <span class="p-lbl" data-i18n="sc_b_margin">Aldın ala qalatuǵın ayırma (Marja: 68%):</span>
+                <span class="p-val num">68 000 000 som</span>
+              </div>
+            </div>
+
+            <!-- Interactive Quantity Calculator -->
+            <div class="interactive-calc-box">
+              <h4 data-i18n="calc_title">Masshtablaw kalkulyatorı</h4>
+              <p data-i18n="calc_desc">Qalada ornatılatuǵın bándirgiler sanın tańlap kórsetkishlerdi kóriń:</p>
+              
+              <div class="calc-slider-wrapper">
+                <label for="stopCountSlider">
+                  <span data-i18n="lbl_count">Bándirgiler sanı:</span>
+                  <strong id="stopCountDisplay">3 dana</strong>
+                </label>
+                <input type="range" id="stopCountSlider" min="1" max="20" value="3" oninput="updateCalculator(this.value)">
+              </div>
+
+              <div class="calc-results-grid">
+                <div class="calc-res">
+                  <span class="res-label" data-i18n="res_total">Jámi ornatıw bahası:</span>
+                  <span class="res-num num" id="calcTotalCost">60 000 000 som</span>
+                </div>
+                <div class="calc-res">
+                  <span class="res-label" data-i18n="res_saving">Ádettegi monitordan únemlew:</span>
+                  <span class="res-num highlight num" id="calcSavings">~120 000 000 som</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: SWOT ANALYSIS & ROADMAP -->
+    <section class="section swot-roadmap-section" id="roadmap" aria-labelledby="swotHeading">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="badge_sec_7">7-Bólim: Analiz hám Reje</span>
+          <h2 class="section-title" id="swotHeading" data-i18n="sec_7_title">SWOT Analiz hám Ámelge Asırıw Rejesi</h2>
+          <p class="section-desc" data-i18n="sec_7_desc">
+            Joybardıń kúshli tárepleri, qáwiplerdi basqarıw hám 6 aylıq iske qosıw basqıshları.
+          </p>
+        </div>
+
+        <!-- SWOT 4-Grid -->
+        <div class="swot-grid">
+          <div class="swot-card s-card">
+            <div class="swot-header">
+              <span class="swot-letter" aria-hidden="true">S</span>
+              <h3 data-i18n="swot_s_title">KÚSHLI TÁREPLER</h3>
+            </div>
+            <ul>
+              <li data-i18n="swot_s1">Proektorlı shıyshe (arzan hám sınıwǵa shıdamlı)</li>
+              <li data-i18n="swot_s2">Dawıslı járdemshi (JI — inkluzivlik)</li>
+              <li data-i18n="swot_s3">Quyash energiyası hám batareya arqalı avtonomlıq</li>
+              <li data-i18n="swot_s4">Jaqtılıq hám modullik jıynalmalı dizayn</li>
+            </ul>
+          </div>
+
+          <div class="swot-card w-card">
+            <div class="swot-header">
+              <span class="swot-letter" aria-hidden="true">W</span>
+              <h3 data-i18n="swot_w_title">ÁLSIZ TÁREPLER</h3>
+            </div>
+            <ul>
+              <li data-i18n="swot_w1">GPS maǵlıwmatına baylanıslılıq</li>
+              <li data-i18n="swot_w2">Batareya hám proektorǵa dáwirlik texnikalıq servis kerek</li>
+              <li data-i18n="swot_w3">Kún túspeytuǵın júdá uzın jawınlı kúnler</li>
+            </ul>
+          </div>
+
+          <div class="swot-card o-card">
+            <div class="swot-header">
+              <span class="swot-letter" aria-hidden="true">O</span>
+              <h3 data-i18n="swot_o_title">MÚMKINSHILIKLER</h3>
+            </div>
+            <ul>
+              <li data-i18n="swot_o1">Mektep, universitet, bazar hám stanciyalarda pilot ornatıw</li>
+              <li data-i18n="swot_o2">Qosımsha komplektaciya arqalı qala boyınsha masshtablaw</li>
+              <li data-i18n="swot_o3">Qala transport xızmetleri menen birden-bir ekosistema</li>
+            </ul>
+          </div>
+
+          <div class="swot-card t-card">
+            <div class="swot-header">
+              <span class="swot-letter" aria-hidden="true">T</span>
+              <h3 data-i18n="swot_t_title">QÁWIPLER & BASTARÍW</h3>
+            </div>
+            <ul>
+              <li><strong data-i18n="swot_t1_k">Vandalizm:</strong> <span data-i18n="swot_t1_v">Proektordı tóbedegi jabıq korpusqa qoyıw arqalı tolıq azaytıldı</span></li>
+              <li><strong data-i18n="swot_t2_k">Hawa rayı:</strong> <span data-i18n="swot_t2_v">Zapas batareya hám rezerv tarmaq</span></li>
+              <li><strong data-i18n="swot_t3_k">Servis:</strong> <span data-i18n="swot_t3_v">1–3 ay pilot rejiminde tekseriw</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 6-MONTH ROADMAP TIMELINE -->
+        <div class="roadmap-timeline-box">
+          <h3 class="timeline-title" data-i18n="roadmap_title">Ámelge Asırıw Rejesi: 6 Ay (Joybarlawdan pilotqa shekem)</h3>
+          
+          <div class="timeline-steps">
+            <div class="time-step">
+              <div class="time-circle" aria-hidden="true">1</div>
+              <div class="time-content">
+                <span class="time-month">1-AY</span>
+                <h4 data-i18n="rm_1_t">Talaptı úyreniw</h4>
+                <p data-i18n="rm_1_p">Toqtaw ornı, jolawshı aǵımı, transport operatorı menen kelisim dúziw.</p>
+              </div>
+            </div>
+
+            <div class="time-step">
+              <div class="time-circle" aria-hidden="true">2</div>
+              <div class="time-content">
+                <span class="time-month">2-AY</span>
+                <h4 data-i18n="rm_2_t">Texnikalıq joybar</h4>
+                <p data-i18n="rm_2_p">Ólshem, material, energiya, proektor hám dawıslı sistema apparatların tańlaw.</p>
+              </div>
+            </div>
+
+            <div class="time-step">
+              <div class="time-circle" aria-hidden="true">3</div>
+              <div class="time-content">
+                <span class="time-month">3–4-AY</span>
+                <h4 data-i18n="rm_3_t">Tayarlaw hám jıynaw</h4>
+                <p data-i18n="rm_3_p">Karkas, shıyshe, quyash paneli, batareya hám proektordı jıynaw, montaj.</p>
+              </div>
+            </div>
+
+            <div class="time-step">
+              <div class="time-circle" aria-hidden="true">4</div>
+              <div class="time-content">
+                <span class="time-month">5-AY</span>
+                <h4 data-i18n="rm_4_t">Ornatıw & Integraciya</h4>
+                <p data-i18n="rm_4_p">GPS maǵlıwmatı, proektor, dawıslı járdemshi hám LED jaqtılıqtı birgelikte sınaw.</p>
+              </div>
+            </div>
+
+            <div class="time-step">
+              <div class="time-circle" aria-hidden="true">5</div>
+              <div class="time-content">
+                <span class="time-month">6-AY</span>
+                <h4 data-i18n="rm_5_t">Pilot Bahalaw (KPI)</h4>
+                <p data-i18n="rm_5_p">Jolawshılardıń pikirin jıynaw, energiya hám úzliksiz islew isenimliligin tekseriw.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: CONTACT & AUTHOR -->
+    <section class="section author-section" id="author" aria-labelledby="authorHeading">
+      <div class="section-container">
+        <div class="author-card">
+          <div class="author-info-side">
+            <span class="author-badge" data-i18n="author_badge">JOYBAR BASSHÍSÍ</span>
+            <h2 class="author-name" id="authorHeading">Jumabaev Artur</h2>
+            <p class="author-pitch" data-i18n="author_pitch">
+              «Aqıllı bándirgi — tek ǵana kútiw ornı emes, al hár bir qala turǵını hám miymanı ushın 
+              qolaylı, qáwipsiz hám zamanagóy bir pútin transport xızmeti.»
+            </p>
+
+            <div class="key-points-summary">
+              <div class="kp-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="check-icon" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <strong data-i18n="kp1_k">Proektorlı shıyshe:</strong> <span data-i18n="kp1_v">Monitordan arzan hám shıdamlı</span>
+              </div>
+              <div class="kp-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="check-icon" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <strong data-i18n="kp2_k">Dawıslı járdemshi:</strong> <span data-i18n="kp2_v">Jası úlkenler hám hámme ushın teń qolaylıq</span>
+              </div>
+              <div class="kp-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="check-icon" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <strong data-i18n="kp3_k">Taza energiya:</strong> <span data-i18n="kp3_v">100% quyash paneli hám avtonom batareya</span>
+              </div>
+            </div>
+
+            <div class="author-actions">
+              <button class="btn btn-primary" onclick="window.print()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span data-i18n="btn_print">Hújjet / PDF sıpatında saqlaw</span>
+              </button>
+              <button class="btn btn-secondary" onclick="exportPresentationData()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="btn_export">Joybar maǵlıwmatların kóshirip alıw</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="author-form-side">
+            <h3 data-i18n="form_title">Joybar boyınsha usınıs yamasa soraw qaldırıw</h3>
+            <form onsubmit="handleFeedback(event)">
+              <div class="form-group">
+                <label for="contactFullName" data-i18n="lbl_name">Atıńız hám Familiyańız:</label>
+                <input type="text" id="contactFullName" name="contactFullName" required placeholder="Mısalı: Allayar Dospanov" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="contactPhone" data-i18n="lbl_phone">Telefon nomer yamasa Telegram:</label>
+                <input type="text" id="contactPhone" name="contactPhone" required placeholder="+998 90 123 45 67" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="contactMessage" data-i18n="lbl_msg">Pikir yamasa qızıǵıwshılıq:</label>
+                <textarea id="contactMessage" name="contactMessage" rows="3" placeholder="Aqıllı bándirgi joybarı boyınsha pikirińiz..." class="form-control"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-full" data-i18n="btn_send">Usınıstı jiberiw</button>
+              <div id="feedbackResult" class="feedback-msg" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <strong>Aqıllı Bándirgi Joybarı</strong>
+        <p data-i18n="footer_sub">2026-jıl | Joybar basshısı: Jumabaev Artur • Nókis, Qaraqalpaqstan</p>
+      </div>
+      <div class="footer-right">
+        <p data-i18n="footer_slogan">Qolaylıq • Qáwipsizlik • Taza Energiya</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
