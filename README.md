@@ -31,16 +31,16 @@ Joybar eń joqarı professional standartlar tiykarında tolıq qayta islendi:
 
 ## 📁 Fayllar
 
-- [index.html](file:///c:/bandirgi/index.html) — Tiykarǵı semantikalıq web-sayt hám bándirgi prototipi.
-- [style.css](file:///c:/bandirgi/style.css) — Design tokens, light/dark temalar, adaptiv keste hám animaciyalar.
-- [app.js](file:///c:/bandirgi/app.js) — Interaktiv simulyatorlar, Kún/Inir/Tún rejimi, HUD keste sekundomeri, Dawıslı JI sintezi, kalkulyator hám kóp tillilik.
+- [index.html](./index.html) — Tiykarǵı semantikalıq web-sayt hám bándirgi prototipi.
+- [style.css](./style.css) — Design tokens, light/dark temalar, adaptiv keste hám animaciyalar.
+- [app.js](./app.js) — Interaktiv simulyatorlar, Kún/Inir/Tún rejimi, HUD keste sekundomeri, Dawıslı JI sintezi, kalkulyator hám kóp tillilik.
 - `Aqilli_Bandirgi_Jumabaev_Artur.pptx` — Prezentaciya hújjeti.
 
 ---
 
 ## 🚀 Qalay Ashıw Kerek?
 
-[index.html](file:///c:/bandirgi/index.html) faylın eki márte basıp brauzerde ashıń yamasa:
+[index.html](./index.html) faylın eki márte basıp brauzerde ashıń yamasa:
 ```powershell
 Start-Process "c:\bandirgi\index.html"
 ```
